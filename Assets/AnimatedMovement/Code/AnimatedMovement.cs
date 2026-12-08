@@ -7,7 +7,8 @@ public class AnimatedMovement : MonoBehaviour
 {
     [SerializeField] private InputActionReference move;
     [SerializeField] private Rigidbody2D body;
-    [SerializeField] private float acceleration; 
+    [SerializeField] private float acceleration = 5;
+    [SerializeField] private float speed = 5;
     private Vector2 desiredMovement;
 
     private void OnEnable()
@@ -24,12 +25,13 @@ public class AnimatedMovement : MonoBehaviour
 
     private void Move(InputAction.CallbackContext context)
     {
-        desiredMovement = context.ReadValue<Vector2>();
+        desiredMovement = context.ReadValue<Vector2>() *speed;
         
     }
 
     private void FixedUpdate()
     {
-        body.AddForce (desiredMovement * acceleration * body.mass);
+        Vector2 difference = desiredMovement - body.linearVelocity;
+        body.AddForce(difference * acceleration * body.mass);
     }
 }
